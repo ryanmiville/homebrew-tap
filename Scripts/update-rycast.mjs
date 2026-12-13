@@ -6,12 +6,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 // Points Casks/rycast.rb at the newest Rycast release, after checking that the release, its
-// release.json and the zip all describe the same build. Rycast's source repository is private, so
-// its builds are published as releases of this tap (tags rycast-v<version>-<build>). There is no
-// workflow: ryanmiville/rycast's scripts/release.sh builds on a Mac, publishes the release, runs
-// this script and pushes the cask.
+// release.json and the zip all describe the same build. There is no workflow here: Rycast's
+// scripts/release.sh (run on a Mac or by its manual-only Release workflow) publishes the release,
+// runs this script and pushes the cask.
 
-const repository = "ryanmiville/homebrew-tap";
+const repository = "ryanmiville/rycast";
 const headers = {
   Accept: "application/vnd.github+json",
   "User-Agent": "rycast-tap"
@@ -21,7 +20,7 @@ const releaseResponse = await fetch("https://api.github.com/repos/" + repository
 if (!releaseResponse.ok) throw new Error("Release API returned " + releaseResponse.status);
 const releases = await releaseResponse.json();
 const release = releases.find((entry) => !entry.draft && !entry.prerelease &&
-  /^rycast-v[0-9]+[.][0-9]+[.][0-9]+-[0-9]+$/.test(entry.tag_name));
+  /^v[0-9]+[.][0-9]+[.][0-9]+-[0-9]+$/.test(entry.tag_name));
 if (!release) {
   console.log("No Rycast release yet");
   process.exit(0);
@@ -36,7 +35,8 @@ if (!/^[0-9]+[.][0-9]+[.][0-9]+,[0-9]+$/.test(metadata.version) ||
   throw new Error("Invalid release manifest");
 }
 const [version, build] = metadata.version.split(",");
-if (metadata.tag !== release.tag_name || metadata.tag !== "rycast-v" + version + "-" + build) {
+if (metadata.tag !== release.tag_name || metadata.tag !== "v" + version + "-" + build ||
+    metadata.source !== release.target_commitish) {
   throw new Error("Release and manifest do not identify the same build");
 }
 const destination = "Casks/rycast.rb";
@@ -45,7 +45,7 @@ const cask = [
   '  version ' + JSON.stringify(metadata.version),
   '  sha256 ' + JSON.stringify(metadata.sha256),
   "",
-  '  url "https://github.com/ryanmiville/homebrew-tap/releases/download/rycast-v#{version.csv.first}-#{version.csv.second}/Rycast.zip"',
+  '  url "https://github.com/ryanmiville/rycast/releases/download/v#{version.csv.first}-#{version.csv.second}/Rycast.zip"',
   '  name "Rycast"',
   '  desc "Fast keyboard launcher with JavaScript plugins"',
   '  homepage "https://github.com/ryanmiville/rycast"',
