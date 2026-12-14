@@ -73,7 +73,7 @@ const cask = [
   "",
   '  caveats <<~EOS',
   '    Keep only this copy: a copy built with build-app.sh --install has the same bundle identifier.',
-  '    Each build is signed ad hoc, so macOS asks again for Accessibility and Input Monitoring after an upgrade.',
+  '    Builds are signed with the Rycast certificate, so Accessibility and Input Monitoring grants survive upgrades.',
   '  EOS',
   'end',
   ""
