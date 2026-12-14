@@ -30,6 +30,6 @@ cask "rycast" do
 
   caveats <<~EOS
     Keep only this copy: a copy built with build-app.sh --install has the same bundle identifier.
-    Builds are signed with the Rycast certificate, so Accessibility and Input Monitoring grants survive upgrades.
+    Until builds are signed with the Rycast certificate, macOS asks again for Accessibility and Input Monitoring after an upgrade.
   EOS
 end
