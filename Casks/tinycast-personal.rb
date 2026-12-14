@@ -11,7 +11,10 @@ cask "tinycast-personal" do
     skip "Personal builds are updated by the tap workflow"
   end
 
-  conflicts_with cask: ["tinycast", "tinycast-universal"]
+  conflicts_with cask: [
+    "tinycast",
+    "tinycast-universal",
+  ]
   depends_on arch: :arm64
   depends_on macos: :tahoe
 
