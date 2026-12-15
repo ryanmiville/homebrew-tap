@@ -1,6 +1,6 @@
 cask "rycast" do
-  version "0.0.1,209"
-  sha256 "3bc2498a1dd6c882308b4e8f3c9a0fa665e2547b30d579fd3ef8244367ac90e4"
+  version "0.0.1,210"
+  sha256 "c8212c650b9e720ae3ba890127643fa6342901da4fa4ed17b5df3169ddbed043"
 
   url "https://github.com/ryanmiville/rycast/releases/download/v#{version.csv.first}-#{version.csv.second}/Rycast.zip"
   name "Rycast"
