@@ -55,7 +55,7 @@ const cask = [
   '  end',
   "",
   '  depends_on arch: :arm64',
-  '  depends_on macos: :sequoia',
+  '  depends_on macos: :tahoe',
   "",
   '  app "Blood Type.app"',
   '  binary "#{appdir}/Blood Type.app/Contents/MacOS/bloodtype"',
