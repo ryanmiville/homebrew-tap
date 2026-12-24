@@ -1,6 +1,6 @@
 cask "blood-type" do
-  version "0.1.0,328"
-  sha256 "4a56fc518a6e3f829fd43b69a0e5835e63c9b8750e2ed9e0bd60af1218a6855f"
+  version "0.1.0,332"
+  sha256 "3fe52a5f36a69119ffa37e7cd32999a96564d8def105b9bf14e7d4b7e8052fbb"
 
   url "https://github.com/ryanmiville/bloodtype/releases/download/v#{version.csv.first}-#{version.csv.second}/Blood-Type.zip"
   name "Blood Type"
