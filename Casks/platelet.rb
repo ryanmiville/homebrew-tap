@@ -1,8 +1,8 @@
 # The Homebrew cask, `brew install --cask ryanmiville/tap/platelet`: scripts/publish.sh fills in
 # the version and the checksum and puts it in the tap's Casks/.
 cask "platelet" do
-  version "0.1.0,202"
-  sha256 "196c837ad5122e5fc755a3a3c525e5a6f632474be8d841f1ad79d3fffe49f6bd"
+  version "0.1.0,205"
+  sha256 "c067947382b1a0bc30955018c89a2d2bd7c025dc66b7e802b1b1ca6695d28a8d"
 
   url "https://github.com/ryanmiville/platelet/releases/download/platelet-v#{version.csv.first}-#{version.csv.second}/platelet.zip"
   name "Platelet"
@@ -19,7 +19,7 @@ cask "platelet" do
   app "Platelet.app"
   binary "#{appdir}/Platelet.app/Contents/MacOS/platelet"
 
-  # The app is signed ad hoc: without this macOS refuses its first start.
+  # The release certificate is self-signed and the app isn't notarized.
   postflight_steps do
     run "/usr/bin/xattr",
         args:           ["-dr", "com.apple.quarantine", "{{appdir}}/Platelet.app"],
