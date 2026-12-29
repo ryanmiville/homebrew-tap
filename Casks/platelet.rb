@@ -1,8 +1,8 @@
 # The Homebrew cask, `brew install --cask ryanmiville/tap/platelet`: scripts/publish.sh fills in
 # the version and the checksum and puts it in the tap's Casks/.
 cask "platelet" do
-  version "0.1.0,208"
-  sha256 "5be557720aa7bce9fe06f49661747bc3281251c49c5d1b1a26a8edc240bc4080"
+  version "0.1.0,209"
+  sha256 "e991549a7f6396c73550316caa6efa6b1fb67a4ebc221669eadea8796e83169f"
 
   url "https://github.com/ryanmiville/platelet/releases/download/platelet-v#{version.csv.first}-#{version.csv.second}/platelet.zip"
   name "Platelet"
